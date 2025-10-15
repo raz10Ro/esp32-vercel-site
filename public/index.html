@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>ESP32 Public Page</title>
+</head>
+<body style="font-family:Arial;margin:40px;">
+  <h1>ESP32 → Vercel Demo</h1>
+  <div id="status">Se încarcă...</div>
+  <button id="refresh">Actualizează</button>
+
+  <script>
+    async function load() {
+      const res = await fetch('/api/data1');
+      const j = await res.json();
+      const el = document.getElementById('status');
+      if (j.ok && j.lastData.value !== null) {
+        el.innerText = "Ultima valoare: " + JSON.stringify(j.lastData.value) + "\nTimp: " + j.lastData.time;
+      } else el.innerText = "Nu există date încă.";
+    }
+    document.getElementById('refresh').onclick = load;
+    load();
+    setInterval(load, 5000);
+  </script>
+</body>
+</html>
